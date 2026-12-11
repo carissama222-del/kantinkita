@@ -539,10 +539,13 @@ elif halaman == "🛒 Keranjang":
                     "total": int(total)
                 }
 
+            st.session_state.pesanan_terakhir = None
+
                 try:
-                    supabase.table("orders").insert(
-                        order_data
-                    ).execute()
+                   supabase.table("orders").insert(
+    order_data,
+    returning="minimal"
+).execute()
 
                     st.session_state.pesanan_terakhir = {
                         "kode": order_data["order_code"],
